@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use Nexovium-SAT FV, its SAT handbook, or its certified discoveries, please cite this work."
 title: "Nexovium-SAT FV (Final Version): Standalone Multi-Paradigm Certifying ISO C99 SAT Solver, Comprehensive SAT Reference Handbook, 128-Bit Subset-Sum Sieve & Certified Mathematical Discoveries"
-version: "FV-1.0"
+version: "FV-1.1"
 date-released: "2026-12-27"
 license: "MIT"
 authors:
-  - family-names: "S."
+  - family-names: "Silmi"
     given-names: "Abdessamad"
-    affiliation: "Student at ENSK"
+    affiliation: "École Normale Supérieure de Kouba (ENSK)"
+    orcid: "https://orcid.org/0009-0006-1208-9809"
 abstract: >-
   Nexovium-SAT FV (Final Version) is a standalone, zero-dependency ISO C99 certifying SAT solver
   unifying Linear-Time Tractable Solvers (CSR 2-SAT Tarjan, O(L) Horn/Dual-Horn/Aspvall Renamable-Horn,
@@ -16,7 +17,8 @@ abstract: >-
   Certified CNF Symmetry Breaking, and a Flat-Arena Turbo-CDCL engine with native RUP/DRAT and
   VeriPB 2.0 proof logging. Includes a self-contained SAT Solver Handbook, a 128-bit 4-thread
   Multinomial Subset-Sum Sieve (scaling to 2^72 in <58 MB RAM), and four machine-verified
-  mathematical discoveries. Developed conceptually by Abdessamad S. (Student at ENSK) with
+  mathematical discoveries. Developed conceptually by Abdessamad Silmi
+  (École Normale Supérieure de Kouba, ENSK; ORCID: 0009-0006-1208-9809) with
   AI research and engineering co-development via Gemini.
 keywords:
   - SAT solver

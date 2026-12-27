@@ -8,9 +8,10 @@
 [![Proofs: RUP + VeriPB 2.0](https://img.shields.io/badge/Proofs-RUP%20%2B%20VeriPB%202.0-purple.svg)](#proof-certification)
 [![Verification: 46/46 Passed](https://img.shields.io/badge/Verification-46%2F46%20Passed-brightgreen.svg)](#reproducibility--verification)
 [![SAT Competition CLI](https://img.shields.io/badge/SAT%20Competition-Exit%2010%2F20-blueviolet.svg)](#quick-start)
-[![DOI](https://zenodo.org/badge/github/1513875785.svg)](https://doi.org/10.5281/zenodo.25690444)
 
-**Conceptual Lead & Author:** Abdessamad S. (*Student at ENSK*)  
+[![ORCID: 0009-0006-1208-9809](https://img.shields.io/badge/ORCID-0009--0006--1208--9809-A6CE39.svg)](https://orcid.org/0009-0006-1208-9809)
+
+**Conceptual Lead & Author:** Abdessamad Silmi (*Student at École Normale Supérieure de Kouba — ENSK*) | **ORCID:** [0009-0006-1208-9809](https://orcid.org/0009-0006-1208-9809)  
 **AI Research & Engineering Co-Development:** Gemini (*AI assistant*)
 
 ---
@@ -21,7 +22,7 @@
 1. **A clean, self-contained, zero-dependency ISO C99 certifying SAT solver (`bin/nexovium_sat_fv.exe`)** capable of solving **1.67-million-clause** formulas in **`< 74 MB RAM`** on a 3.7 GB laptop while emitting independently verifiable **RUP/DRAT** and **VeriPB 2.0** proofs across every reasoning layer.
 2. **A complete, beginner-to-researcher reference handbook ([`docs/SAT_SOLVER_HANDBOOK_AND_MONOGRAPH.md`](docs/SAT_SOLVER_HANDBOOK_AND_MONOGRAPH.md))** explaining SAT from scratch, proving the core mathematical theorems behind linear-time NP-to-SAT islands, and documenting the **fundamental open mathematical and engineering barriers** the field still needs to overcome (Resolution/Cutting-Planes proof complexity, the $\alpha \approx 4.26$ phase transition, the dense-arithmetic bit-blasting wall, million-clause parallelism, and the $P$ vs. $NP$ meta-barriers).
 3. **A companion 128-bit 4-thread critical-density Subset-Sum engine (`bin/nexovium_sieve_128.exe`)** demonstrating the algebraic alternative to bit-blasting arithmetic: solving **4.72 Sextillion ($2^{72}$)** critical-density ($d = 1.0$) Subset Sum instances blindly in **`21.24 s` and `57.26 MB` OS-verified RAM**.
-4. **A publication-ready package of four original, machine-verified mathematical discoveries ([`discoveries/PAPER_ORIGINAL_DISCOVERIES_2026.md`](discoveries/PAPER_ORIGINAL_DISCOVERIES_2026.md))** with complete proofs and **29 doubly-certified** nonlinear quadratic Ramsey thresholds archived in [`discoveries/proofs/`](discoveries/proofs/).
+4. **A publication-ready package of four original, machine-verified mathematical discoveries ([`discoveries/PAPER_ORIGINAL_DISCOVERIES_2026.md`](discoveries/PAPER_ORIGINAL_DISCOVERIES_2026.md) & compiled LaTeX PDF [`discoveries/preprint/Nexovium_SAT_Original_Discoveries_2026.pdf`](discoveries/preprint/Nexovium_SAT_Original_Discoveries_2026.pdf))** with complete proofs and **29 doubly-certified** nonlinear quadratic Ramsey thresholds archived in [`discoveries/proofs/`](discoveries/proofs/).
 
 ---
 
@@ -107,5 +108,5 @@ Full benchmark numbers are documented in [`results/FV_BENCHMARK_REPORT.md`](resu
 ## Scientific Honesty & AI Assistance Statement
 
 In accordance with strict academic integrity:
-- **Conceptual Lead & Author — Abdessamad S. (*Student at ENSK*):** Originated the foundational pen-and-paper Layer-0 family decomposition (`3-SAT`/`2-SAT` trees), proposed Free-Family decoupling for scheduling/timetabling, formulated the mixed `2/3/4-SAT` Layer-0 and NP-subclass collapse hypotheses, originated the binary carry-loop and ON/OFF cover-cuts perspectives on Subset Sum, and directed the entire research and discovery program.
-- **AI Research & Engineering Co-Development — Gemini (*AI assistant*):** Co-developed all ISO C99 solver modules (`src/`), Python converters, proof verifiers, benchmark scripts, mathematical formalizations (Cluster-Expansion LLL derivation, Hoory–Szeider $\mathrm{MU}(1)$ DP composer, Binary-$(2,2)$ gadgets), literature novelty checks, and English documentation under Abdessamad S.'s direction. Every claim is strictly scoped to reproducible, verified outputs; no AI-authored code or proof is attributed solely to the human author.
+- **Conceptual Lead & Author — Abdessamad Silmi (*Student at École Normale Supérieure de Kouba — ENSK*, [ORCID: 0009-0006-1208-9809](https://orcid.org/0009-0006-1208-9809)):** Originated the foundational pen-and-paper Layer-0 family decomposition (`3-SAT`/`2-SAT` trees), proposed Free-Family decoupling for scheduling/timetabling, formulated the mixed `2/3/4-SAT` Layer-0 and NP-subclass collapse hypotheses, originated the binary carry-loop and ON/OFF cover-cuts perspectives on Subset Sum, and directed the entire research and discovery program.
+- **AI Research & Engineering Co-Development — Gemini (*AI assistant*):** Co-developed all ISO C99 solver modules (`src/`), Python converters, proof verifiers, benchmark scripts, mathematical formalizations (Cluster-Expansion LLL derivation, Hoory–Szeider $\mathrm{MU}(1)$ DP composer, Binary-$(2,2)$ gadgets), literature novelty checks, and English documentation under Abdessamad Silmi's direction. Every claim is strictly scoped to reproducible, verified outputs; no AI-authored code or proof is attributed solely to the human author.
