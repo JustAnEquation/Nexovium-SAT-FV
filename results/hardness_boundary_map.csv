@@ -1,0 +1,22 @@
+exp,param,avg_bt,avg_ms,detail
+A_Horn_Perturb,0%,0.0,1.02,"sts=['SAT', 'SAT', 'SAT']"
+A_Horn_Perturb,5%,0.0,1.65,"sts=['SAT', 'SAT', 'SAT']"
+A_Horn_Perturb,15%,0.0,1.39,"sts=['SAT', 'SAT', 'SAT']"
+A_Horn_Perturb,30%,1.0,1.76,"sts=['SAT', 'SAT', 'SAT']"
+A_Horn_Perturb,50%,36.7,1.89,"sts=['SAT', 'SAT', 'SAT']"
+A_Horn_Perturb,75%,338.0,4.54,"sts=['SAT', 'SAT', 'SAT']"
+A_Horn_Perturb,100%,2518.7,58.85,"sts=['UNSAT', 'SAT', 'UNSAT']"
+B_3SAT_PhaseTrans,a=2.00,0.0,1.18,SAT=5/5
+B_3SAT_PhaseTrans,a=3.00,0.8,1.34,SAT=5/5
+B_3SAT_PhaseTrans,a=3.60,9.2,1.38,SAT=5/5
+B_3SAT_PhaseTrans,a=4.00,1055.6,13.79,SAT=5/5
+B_3SAT_PhaseTrans,a=4.26,1649.0,42.26,SAT=1/5
+B_3SAT_PhaseTrans,a=4.60,659.8,31.74,SAT=0/5
+B_3SAT_PhaseTrans,a=5.50,34.4,12.52,SAT=0/5
+B_3SAT_PhaseTrans,a=7.00,11.0,6.82,SAT=0/5
+C_Dense_SubsetSum,n=8,12.0,1.31,TO=0/3
+C_Dense_SubsetSum,n=10,29.3,2.25,TO=0/3
+C_Dense_SubsetSum,n=12,253.7,5.28,TO=0/3
+C_Dense_SubsetSum,n=14,535.7,12.1,TO=0/3
+C_Dense_SubsetSum,n=16,1015.3,22.57,TO=0/3
+C_Dense_SubsetSum,n=18,4823.7,132.89,TO=0/3

@@ -1,0 +1,49 @@
+================================================================================
+OEIS SUBMISSION DRAFT — SCHUR-SQUARE 2-COLOR RAMSEY NUMBERS
+================================================================================
+
+NAME:
+a(n) is the smallest integer N such that every 2-coloring of {1, 2, ..., N} contains a monochromatic triple of distinct positive integers (x, y, z) satisfying n*x + y^2 = z^2.
+
+DATA:
+135, 160, 41, 96, 72, 40, 108, 45, 75, 96, 128, 25, 187, 150, 32, 42, 207, 80, 213, 54
+
+OFFSET:
+1,1
+
+COMMENT:
+This sequence is a nonlinear quadratic ("Schur-Square") analog of 2-color Rado/Schur numbers and the Boolean Pythagorean Triples threshold (7825 for x^2 + y^2 = z^2).
+Every term a(1)..a(20) has been doubly machine-certified using Nexovium-SAT FV:
+  1. Lower bound a(n) - 1: explicit 2-coloring of {1, ..., a(n) - 1} independently verified to contain zero monochromatic distinct triples (x, y, z) with n*x + y^2 = z^2.
+  2. Upper bound a(n): complete Reverse Unit Propagation (RUP) unsatisfiability proof independently verified by a standalone C99 RUP checker (fast_rup_checker.c).
+Remarkably, multiples of 3, 4, and 5 (notably a(12) = 25 and a(15) = 32) exhibit sharp drops because z^2 - y^2 = (z - y)(z + y) is divisible by 24 whenever gcd(y, 6) = gcd(z, 6) = 1, producing dense small-integer solutions x = (z^2 - y^2)/n. Conversely, prime coefficients such as n = 13, 17, 19 yield large thresholds (187, 207, 213).
+
+EXAMPLE:
+For n = 12, a(12) = 25: the integers {1, ..., 24} can be 2-colored without any monochromatic distinct triple satisfying 12*x + y^2 = z^2, whereas every 2-coloring of {1, ..., 25} forces a monochromatic distinct solution (49 valid triples exist in {1, ..., 25}; the complete RUP proof is 0.1 KB).
+For n = 1, a(1) = 135: every 2-coloring of {1, ..., 135} forces a monochromatic distinct triple satisfying x + y^2 = z^2 (167 triples; the complete RUP proof has only 14 lines), while {1, ..., 134} admits a valid 2-coloring.
+
+LINKS:
+Abdessamad S. (Student at ENSK), with AI research and engineering assistance via Gemini, Nexovium-SAT FV & Certified Quadratic Ramsey Proofs (2026), GitHub / Zenodo archive: <INSERT YOUR GITHUB & ZENODO DOI URL AFTER PUBLISHING Nexovium-SAT-FV>.
+
+PROGRAM:
+(Python)
+# Requires any DIMACS SAT solver (e.g., Nexovium-SAT FV).
+# See discoveries/certify_quadratic_ramsey.py in the Nexovium-SAT FV repository
+# for the full reproducible generator, SAT witness verifier, and RUP proof checker.
+def schur_square_triples(n, N):
+    out = []
+    for y in range(1, N + 1):
+        for z in range(y + 1, N + 1):
+            d = z * z - y * y
+            if d % n == 0:
+                x = d // n
+                if 1 <= x <= N and x != y and x != z:
+                    out.append((x, y, z))
+    return out
+
+KEYWORD:
+nonn,more,hard
+
+AUTHOR:
+Abdessamad S. (Student at ENSK), with AI-assisted SAT certification via Gemini, Dec 27 2026
+================================================================================
