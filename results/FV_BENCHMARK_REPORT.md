@@ -1,6 +1,6 @@
 # Nexovium-SAT FV — Consolidated Verified Benchmark Report
 
-**Conceptual Lead & Author:** Abdessamad S. (*Student at ENSK*)  
+**Conceptual Lead & Author:** Abdessamad Silmi (*Student at École Normale Supérieure de Kouba — ENSK*) | **ORCID:** [0009-0006-1208-9809](https://orcid.org/0009-0006-1208-9809)  
 **AI Engineering & Co-Development:** Gemini (*AI assistant*)  
 **Hardware:** Intel Core i3-6100U (2C/4T @ 2.30 GHz, **3.7 GB RAM**)  
 **Compiler:** MSYS2 UCRT64 GCC 16.2.0 (`-O3 -march=native -flto=auto -std=c99 -Wall -Wextra -Wpedantic`, **0 C compiler warnings**, zero external libraries)
