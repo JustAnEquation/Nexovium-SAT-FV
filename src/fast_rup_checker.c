@@ -2,7 +2,7 @@
  * fast_rup_checker.c — Independent Zero-Dependency ISO C99 RUP / DRAT Proof Verifier
  * (2-Watched-Literal BCP, verifies Reverse Unit Propagation + deletions + empty clause).
  *
- * Conceptual Lead & Author: Abdessamad S. (Student at ENSK)
+ * Conceptual Lead & Author: Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
  * AI Engineering & Co-Development: Gemini (AI assistant)
  * Part of Nexovium-SAT FV (Final Version) | License: MIT
  */

@@ -5,7 +5,7 @@
  * Emits official VeriPB 2.0 (.pbp) files covering all Nexovium-SAT FV layers
  * (Super-Layer-0, Layer A, Layer A+B, Layer B, Layer S, Layer C, and Turbo-CDCL).
  *
- * Conceptual Lead & Author: Abdessamad S. (Student at ENSK)
+ * Conceptual Lead & Author: Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
  * AI Engineering & Co-Development: Gemini (AI assistant) | License: MIT.
  */
 

@@ -9,7 +9,7 @@
  *      verifies that every previously added SB clause D satisfies D|_sigma under UP(F U SB U {~C}),
  *      then emits `red <C> ; <witness>` plus any immediately implied `rup` unit clauses!
  *
- * Conceptual Lead & Author: Abdessamad S. (Student at ENSK)
+ * Conceptual Lead & Author: Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
  * AI Engineering & Co-Development: Gemini (AI assistant)
  * Strictly ISO C99, zero external dependencies, zero heap leaks. License: MIT.
  */

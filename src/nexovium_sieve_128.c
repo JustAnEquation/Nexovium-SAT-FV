@@ -2,7 +2,7 @@
  * nexovium_sieve_128.c - Pure C99 Lock-Free Multi-Threaded 2-Level Multinomial Modular-Sieve Engine
  *                        (128-Bit Exact Arithmetic, Zero-RAM Streaming, < 55 MB RAM, Scales to n = 72!)
  *
- * Conceptual Lead & Author: Abdessamad S. (Student at ENSK)
+ * Conceptual Lead & Author: Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
  * AI Engineering & Co-Development: Gemini (AI assistant)
  * Part of Nexovium-SAT FV (Final Version) | License: MIT
  *

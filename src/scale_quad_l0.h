@@ -1,7 +1,7 @@
 /*
  * scale_quad_l0.h - Million-Clause CSR Quad-Paradigm Level-0 Engines (Nexovium-SAT FV)
  *
- * Conceptual Lead & Author: Abdessamad S. (Student at ENSK)
+ * Conceptual Lead & Author: Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
  * AI Engineering & Co-Development: Gemini (AI assistant) | License: MIT.
  *
  * Engineered for 1,000,000+ clause formulas on 4 GB RAM laptops (< 65 MB peak RAM!):

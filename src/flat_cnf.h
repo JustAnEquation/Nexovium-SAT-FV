@@ -8,7 +8,7 @@
  *   - Provides O(1) slice access and optional lightweight view into CNFInstance
  *     (zero extra literal copies!) for small/medium Layer C compatibility.
  *
- * Conceptual Lead & Author: Abdessamad S. (Student at ENSK)
+ * Conceptual Lead & Author: Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
  * AI Engineering & Co-Development: Gemini (AI assistant)
  * Strictly ISO C99, zero external dependencies. License: MIT.
  */

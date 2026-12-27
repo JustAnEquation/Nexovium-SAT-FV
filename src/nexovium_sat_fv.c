@@ -2,7 +2,7 @@
  * nexovium_sat_fv.c - Nexovium-SAT FV (Final Version)
  *                     Unified Multi-Paradigm Certifying ISO C99 SAT Solver
  *
- * Conceptual Lead & Author : Abdessamad S. (Student at ENSK)
+ * Conceptual Lead & Author : Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
  * AI Co-Development        : Gemini (AI assistant)
  * License                  : MIT
  *
