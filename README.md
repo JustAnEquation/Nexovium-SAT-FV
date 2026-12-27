@@ -8,6 +8,7 @@
 [![Proofs: RUP + VeriPB 2.0](https://img.shields.io/badge/Proofs-RUP%20%2B%20VeriPB%202.0-purple.svg)](#proof-certification)
 [![Verification: 46/46 Passed](https://img.shields.io/badge/Verification-46%2F46%20Passed-brightgreen.svg)](#reproducibility--verification)
 [![SAT Competition CLI](https://img.shields.io/badge/SAT%20Competition-Exit%2010%2F20-blueviolet.svg)](#quick-start)
+[![DOI](https://zenodo.org/badge/github/1513875785.svg)](https://doi.org/10.5281/zenodo.25690444)
 
 **Conceptual Lead & Author:** Abdessamad S. (*Student at ENSK*)  
 **AI Research & Engineering Co-Development:** Gemini (*AI assistant*)
