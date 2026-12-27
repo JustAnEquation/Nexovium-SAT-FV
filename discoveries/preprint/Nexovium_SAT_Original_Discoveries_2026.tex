@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,array}
+
+% Clean 1-inch margins & crisp academic typography (zero external packages required!)
+\setlength{\textwidth}{6.3in}
+\setlength{\textheight}{9.65in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\topmargin}{-0.6in}
+\setlength{\parindent}{15pt}
+
+\newcommand{\toprule}{\hline\hline}
+\newcommand{\midrule}{\hline}
+\newcommand{\bottomrule}{\hline\hline}
+\newcommand{\url}[1]{\texttt{#1}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{openproblem}{Open Problem}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newenvironment{proof}{\par\medskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\SAT}{\textup{\textsc{SAT}}}
+\newcommand{\UNSAT}{\textup{\textsc{UNSAT}}}
+\newcommand{\NP}{\textup{\textsf{NP}}}
+\newcommand{\Poly}{\textup{\textsf{P}}}
+\newcommand{\MU}{\mathrm{MU}}
+\newcommand{\code}[1]{\textup{\texttt{#1}}}
+
+\title{\textbf{Original Mathematical and Machine-Certified Discoveries in Bounded-Occurrence SAT, Binary Carry-Bounded Subset Sum, and Nonlinear Quadratic Ramsey Theory}}
+
+\author{%
+  Abdessamad Silmi\thanks{Conceptual Lead and Author; Student at \'Ecole Normale Sup\'erieure de Kouba (ENSK). Repository and machine-checked proof archive: \url{https://github.com/JustAnEquation/Nexovium-SAT-FV}. AI Research and Engineering Co-Development via \textbf{Gemini} (AI assistant); see Section~\ref{sec:attribution} for full transparent attribution.}\\
+  \small \'Ecole Normale Sup\'erieure de Kouba (ENSK) $\cdot$ ORCID: \texttt{0009-0006-1208-9809}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Modern certifying Boolean Satisfiability (\SAT) solvers have evolved into computational telescopes for discrete mathematics, capable of pairing constructive witness discovery with independently checkable formal refutations. Using the zero-dependency ISO C99 certifying engine \texttt{Nexovium-SAT FV} together with constructive complexity theory and independent C99 RUP and VeriPB~2.0 proof verifiers, we establish four machine-verified mathematical results across three domains:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}
+  \item \textbf{Exact Binary $(r,c)$-Matrix Dichotomy for Subset Sum (Theorem~\ref{thm:subsetsum}):} Restricting both row Hamming weight ($\le r$) and binary bit-column degree ($\le c$) yields a sharp complexity transition: $(r \le 1, *)$ and $(*, c \le 1)$ are linear-time solvable with zero binary carries, whereas \emph{$(r=2, c=2)$ is already \NP-complete}---even when every binary carry satisfies $c_j \in \{0,1\}$, zero carry propagates across 3-bit blocks, and the bipartite incidence graph has maximum degree $\le 2$---via two elementary 3-bit gadgets.
+  \item \textbf{Sharp Non-Monotone Dichotomies for $3\text{-SAT-}(\le k,1)$ and $4\text{-SAT-}(\le k,1)$ (Theorems~\ref{thm:nm31} and~\ref{thm:nm41}):} Contrasting Van Santvliet and de Haan's (2023--2026) proof that \emph{Monotone} $3\text{-SAT-}(\le 4,1)$ is always satisfiable, we certify via VeriPB~2.0 a 15-variable unit-forcer proving that \emph{Non-Monotone $3\text{-SAT-}(\le 3,1)$ is \NP-complete} (shifting the exact dichotomy two steps lower: $k \le 2$ always \SAT, $k \ge 3$ \NP-complete), and prove via a VeriPB~2.0--certified 372-variable \UNSAT{} core and 93-variable unit-forcer that \emph{Non-Monotone $4\text{-SAT-}(\le 5,1)$ is \NP-complete}, isolating $k=4$ as the sole remaining open integer of the $4\text{-SAT-}(\le k,1)$ dichotomy.
+  \item \textbf{Extension of Monotone $r\text{-SAT-}(\le k,1)$ to General Clause Width $r \ge 2$ (Theorem~\ref{thm:monor}):} Using the Cluster-Expansion Lov\'asz Local Lemma, we prove that every Monotone $r\text{-SAT-}(\le k,1)$ formula is satisfiable whenever $k \le \lfloor ((1 - r^{-r})(r-1)^{r-1} + 1)/r \rfloor$ (yielding $k^*(4) \ge 6$, $k^*(5) \ge 51$, $k^*(6) \ge 520$), and certify an explicit 388-variable, 1,665-clause VeriPB~2.0 \UNSAT{} witness for Monotone $4\text{-SAT-}(\le 32,1)$, with a $2+2$ block-lifting corollary giving $6 \le k^*(4) \le 24$.
+  \item \textbf{29 Doubly-Certified Nonlinear Quadratic 2-Color Ramsey Thresholds (Theorem~\ref{thm:ramsey}):} Extending the Boolean Pythagorean Triples paradigm ($7825$), we doubly certify (verified 2-coloring at $N^*-1$ plus independently checked C99 RUP refutation at $N^*$) 29 exact thresholds, including strict 3D Pythagorean quadruples ($163$), strict 4D Pythagorean quintuples ($75$), distinct equal sums of two squares ($42$), four weighted quadratic families ($50, 53, 65, 79$), and the uncatalogued 20-term \emph{Schur-Square Ramsey sequence} $R^*_2(a x + y^2 = z^2)$ for $a = 1, \dots, 20$: $135, 160, 41, 96, 72, 40, 108, 45, 75, 96$, $128, 25, 187, 150, 32, 42, 207, 80, 213, 54$.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Certifying Methodology}
+
+Certifying \SAT{} solvers have become indispensable instruments in modern combinatorics and proof complexity, highlighted by landmark machine-checked resolutions such as the Boolean Pythagorean Triples threshold ($7825$)~\cite{Heule2016} and Schur Number Five ($S(5)=160$)~\cite{Heule2018}. Crucially, trust in computer-assisted mathematics rests not on trusting the solver's internal heuristics, but on checking an explicit, independently verifiable certificate: a direct model check for \SAT{} instances, and a formal Reverse Unit Propagation (RUP/DRAT) or Pseudo-Boolean \texttt{VeriPB~2.0}~\cite{Bogaerts2023} proof for \UNSAT{} instances.
+
+All computational results in this paper were produced using \texttt{Nexovium-SAT FV}, a standalone, zero-dependency ISO~C99 multi-paradigm certifying \SAT{} solver (unifying exact linear-time 2-SAT/Horn/Renamable-Horn/Tovey-3 engines, $\mathbb{F}_2$ Gaussian elimination, CSR Cutting Planes with Local Hall-Core Peeling, certified 1-WL CNF symmetry breaking, and flat-arena Turbo-CDCL), and independently verified by two standalone checkers:
+\begin{itemize}
+  \item \texttt{fast\_rup\_checker.c}: a standalone ISO~C99 RUP/DRAT verifier checking Reverse Unit Propagation and clause deletions up to the empty clause;
+  \item \texttt{veripb\_checker.py}: an independent \texttt{VeriPB~2.0} verifier checking \texttt{pol} (Cutting Planes), \texttt{rup}, and witness-certified \texttt{red} derivations.
+\end{itemize}
+All scripts, formulas, and formal proof certificates are openly archived at:
+\begin{center}
+  \code{https://github.com/JustAnEquation/Nexovium-SAT-FV}
+\end{center}
+
+\section{Exact Binary $(r,c)$-Matrix Dichotomy for Subset Sum}
+
+Consider viewing Subset Sum through the lens of binary positional addition as a network of bit-column carry loops. Given a set of positive integers $A = \{a_1, \dots, a_n\} \subset \mathbb{Z}_{>0}$ with $B$-bit binary representations and a target $T \in \mathbb{Z}_{>0}$, form the binary incidence matrix $M \in \{0,1\}^{n \times B}$ where $M_{i,j} = 1$ if and only if bit $2^j$ equals $1$ in $a_i$.
+
+\begin{definition}[Binary $(r,c)$-Subset Sum]
+\textup{For integers $r, c \ge 1$, let \textsc{Binary-$(r,c)$-Subset-Sum} be the restriction of Subset Sum to instances whose binary matrix $M$ satisfies:}
+\[
+  \max_{1 \le i \le n} \sum_{j=0}^{B-1} M_{i,j} \le r \;\; (\text{row weight})
+  \qquad\text{and}\qquad
+  \max_{0 \le j < B} \sum_{i=1}^{n} M_{i,j} \le c \;\; (\text{bit-column degree}).
+\]
+\end{definition}
+
+Prior folklore established that restricting row Hamming weight alone ($r \le 2$, unbounded column degree $c$) remains \NP-complete, while classical textbook reductions from \textsc{3-SAT} operate in base~$10$ with column sums $\ge 3$ and unbounded row weights~\cite{Cormen2009}. Bounding \emph{both} dimensions simultaneously in pure binary yields an exact two-dimensional dichotomy:
+
+\begin{theorem}[Binary $(r,c)$-Matrix Dichotomy]\label{thm:subsetsum}
+The complexity of \textup{\textsc{Binary-}}$(r,c)$-\textup{\textsc{Subset-Sum}} has a sharp boundary at $(r,c) = (2,2)$:
+\begin{enumerate}
+  \item If $r \le 1$ (for arbitrary $c$), the problem is solvable in linear time $O(n + B)$.
+  \item If $c \le 1$ (for arbitrary $r$), the problem is solvable in linear time $O(n B)$ with zero binary carries.
+  \item If $r = 2$ and $c = 2$, the problem is \NP-complete---even when every binary carry satisfies $c_j \in \{0,1\}$, zero carry propagates across 3-bit block boundaries, and the bipartite incidence graph $G(M)$ has maximum degree $\le 2$ (a disjoint union of simple paths and cycles).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), every $a_i$ is a single power of $2$; letting $m_j$ denote the count of input integers equal to $2^j$, a standard top-down greedy pass from the highest bit $B-1$ down to $0$ (carrying unmet demand $d$ downward as $2d$) decides feasibility exactly in $O(n+B)$ time. For~(2), at most one integer owns each bit $2^j$, so no two selected integers ever collide in any bit position (zero carries); thus $x_i$ is uniquely forced to equal bit $t_j$ of $T$ for every $j$ with $M_{i,j}=1$, checkable in $O(nB)$ time.
+
+For~(3), membership in \NP{} is immediate. To prove \NP-hardness, we reduce from \textsc{Positive 1-in-3-SAT}, which is \NP-complete by Schaefer's Dichotomy Theorem~\cite{Schaefer1978}. Partition the binary bit positions into isolated 3-bit blocks $[3k, 3k+1, 3k+2]$ for $k = 0, 1, \dots, K-1$, always leaving bit $3k+2$ empty (zero integers touching bit $3k+2$) and setting target bit $t_{3k+2} = 0$. We introduce two 3-bit gadgets:
+
+\medskip
+\noindent\textbf{Gadget 1 (3-Way Anti-Equality Splitter, zero dummies).} For three Boolean wires $x_0, x_1, x_2 \in \{0,1\}$, assign bit $3k$ to $x_0, x_1$ (column degree~$2$) and bit $3k+1$ to $x_2$ (column degree~$1$), with block target $2^{3k+1}$:
+\begin{equation}\label{eq:splitter}
+  x_0 \cdot 2^{3k} + x_1 \cdot 2^{3k} + x_2 \cdot 2^{3k+1} = 2^{3k+1}.
+\end{equation}
+Dividing by $2^{3k}$, the equation $x_0 + x_1 + 2 x_2 = 2$ has exactly two solutions over $\{0,1\}^3$: $(x_0, x_1, x_2) = (0,0,1)$ and $(1,1,0)$, enforcing $x_0 = x_1 = \neg x_2$. Notice that each wire consumes exactly \emph{one} bit inside~\eqref{eq:splitter}. Chaining splitters in a binary tree (alternating polarities so even depth restores $v$) replicates any variable $v$ appearing $m_v$ times in the \textsc{1-in-3-SAT} instance into $m_v$ positive leaf wires: every internal wire touches $1$ bit as output of its parent splitter and $1$ bit as input to its child splitter (row Hamming weight $2$), and every leaf wire touches $1$ bit in its splitter and $1$ bit in its clause gadget (row Hamming weight $2$).
+
+\medskip
+\noindent\textbf{Gadget 2 (1-in-3 Clause Gadget, one weight-$1$ dummy).} For a clause $(x, y, z)$, introduce one fresh dummy variable $d \in \{0,1\}$ (touching only bit $3k$, so row Hamming weight $1$), assign bit $3k$ to $\{x, d\}$ (column degree~$2$) and bit $3k+1$ to $\{y, z\}$ (column degree~$2$), with block target $2^{3k+1}$:
+\begin{equation}\label{eq:1in3}
+  x \cdot 2^{3k} + d \cdot 2^{3k} + y \cdot 2^{3k+1} + z \cdot 2^{3k+1} = 2^{3k+1}.
+\end{equation}
+Dividing by $2^{3k}$ yields $x + d + 2(y+z) = 2$. Checking all $8$ triples $(x,y,z) \in \{0,1\}^3$:
+\begin{itemize}
+  \item $(1,0,0)$ admits the unique solution $d = 1$;
+  \item $(0,1,0)$ and $(0,0,1)$ admit the unique solution $d = 0$;
+  \item $(0,0,0)$ requires $d=2$, while any triple with $x+y+z \ge 2$ yields $x+2(y+z) \ge 3 > 2$, admitting no solution $d \in \{0,1\}$.
+\end{itemize}
+Hence~\eqref{eq:1in3} is satisfiable by $d \in \{0,1\}$ if and only if $x + y + z = 1$.
+
+\medskip
+\noindent\textbf{Carry Isolation and Matrix Bounds.} In every 3-bit block, the sum of all integers touching bits $3k, 3k+1$ is at most $2 \cdot 2^{3k} + 2 \cdot 2^{3k+1} = 6 \cdot 2^{3k} < 8 \cdot 2^{3k} = 2^{3k+3}$. Therefore, \emph{zero} carry can ever enter bit $3(k+1)$, and setting $t_{3k+2}=0$ forces each block equation to hold independently. Furthermore, since $c \le 2$, induction on bit position $j$ shows carry-in $c_j \le 1 \implies c_{j+1} = \lfloor (c_j + \sum_i M_{i,j} x_i)/2 \rfloor \le \lfloor 3/2 \rfloor = 1$. Finally, every row has Hamming weight $\le 2$ and every column has degree $\le 2$, so the bipartite incidence graph $G(M)$ has maximum degree $\le 2$.
+\end{proof}
+
+\begin{remark}[Constructive Verification]
+\textup{Our companion verification script (archived in the repository as {\small\code{discoveries/binary\_22\_subset\_sum\_proof.py}}) compiles six \SAT{} and \UNSAT{} \textsc{Positive 1-in-3-SAT} benchmarks (up to $n = 44$ integers and $65$ bits) via Theorem~\ref{thm:subsetsum}, programmatically asserting $\text{maxRow} = 2$, $\text{maxCol} = 2$, $\text{maxCarry} = 1$, exact integer sum equality, and 1-to-1 \SAT/\UNSAT{} equivalence (6/6 passed). Strikingly, although a $(2,2)$ binary incidence graph decomposes trivially into disjoint paths and cycles, a \emph{single} isolated bit of binary carry ($c_j \le 1$) suffices to jump from $O(nB)$ to full \NP-completeness.}
+\end{remark}
+
+\section{Bounded-Occurrence SAT: Non-Monotone Dichotomies and Extension of Van Santvliet--de Haan}
+
+Let $r\text{-SAT-}(\le k, 1)$ denote exact $r$-CNF formulas in which every clause has $r$ distinct literals and every variable appears at most $k$ times positively and at most $1$ time negatively. A formula is \emph{Monotone} if every clause contains exclusively positive or exclusively negative literals, and \emph{Non-Monotone} if mixed clauses are permitted.
+
+\paragraph{Prior Literature.}
+Tovey~\cite{Tovey1984} proved that every $(3,3)$-CNF (total occurrences $\le 3$) is satisfiable via Hall's Marriage Theorem, whereas $(3,4)$-SAT is \NP-complete; Berman, Karpinski, and Scott~\cite{Berman2003} refined this to $(3,(2,2))$-SAT. Hoory and Szeider~\cite{Hoory2005} established that the exact satisfiability threshold for uniform $4$-CNF is $f(4)=4$ (all $(4,4)$-CNFs are \SAT; $(4,5)$-SAT admits \UNSAT{} instances). For asymmetric monotone formulas, Darmann and D\"ocker~\cite{Darmann2021} proved that \textsc{Monotone $3\text{-SAT-}(\le 5,1)$} is \NP-complete, and Van Santvliet and de Haan~\cite{VanSantvliet2023} recently closed the remaining gap by proving via \emph{color structures} that \textsc{Monotone $3\text{-SAT-}(\le 3,1)$} and \textsc{Monotone $3\text{-SAT-}(\le 4,1)$} are \emph{always satisfiable}. Recent SAT-modulo-symmetries computations~\cite{Kirchweger2023} also reported a minimal 22-clause \UNSAT{} core for $(3,3,1)$-SAT.
+
+\subsection{Short-Clause $\MU(1)$ Composition and Unit-Forcer Gadgets}
+To systematically construct minimal-degree \UNSAT{} cores and unit-forcing gadgets, we use an exact dynamic program over short-clause length multisets $(c_0, c_1, \dots, c_{r-1})$ of deficiency-$1$ minimal unsatisfiable formulas ($\MU(1)$) inspired by Hoory and Szeider~\cite{Hoory2005}. Given two disjoint \UNSAT{} formulas $F_1, F_2$ and a fresh variable $x$, padding any $p \le k$ short clauses of $F_1$ with $+x$ and any $q \le 1$ short clause of $F_2$ with $-x$ preserves exact unsatisfiability (setting $x=0$ exposes $F_1$; setting $x=1$ exposes $F_2$) without changing any existing variable's occurrence counts. Reaching the target state $(0,\dots,0)$ synthesizes an exact $r$-CNF \UNSAT{} core; reaching $(0,\dots,0,c)$ ($1 \le c \le k$) and padding all $c$ length-$(r-1)$ clauses with a reserved variable $+u$ yields a \textbf{Unit-Forcer Gadget} $G_{r,1}(u)$ in which $u$ appears $\le k$ times positively and \emph{zero} times negatively, forcing $u = \text{TRUE}$ in every satisfying assignment.
+
+\begin{theorem}[Complete Exact Dichotomy of Non-Monotone $3\text{-SAT-}(\le k,1)$]\label{thm:nm31}
+For Non-Monotone $3\text{-SAT-}(\le k,1)$:
+\begin{itemize}
+  \item If $k \in \{1, 2\}$, every instance is satisfiable (linear time, Tovey~\cite{Tovey1984}).
+  \item If $k \ge 3$, the problem is \NP-complete.
+\end{itemize}
+Consequently, removing monotonicity lowers the exact \NP-completeness threshold by two full units (from $k = 5$ in Monotone $3\text{-SAT-}(\le k,1)$ down to $k = 3$).
+\end{theorem}
+
+\begin{proof}
+Using \texttt{discoveries/exact\_dichotomy\_verifier.py}, our $\MU(1)$ composer synthesizes a 15-variable, 15-clause Unit-Forcer $G_{3,1}(u)$ with $\max_v \text{pos}(v) = 3$, $\max_v \text{neg}(v) = 1$, and $\text{neg}(u) = 0$ inside $G_{3,1}(u)$. We machine-certify via \texttt{VeriPB~2.0} that $G_{3,1}(u) \land (\neg u)$ is \UNSAT{} while $G_{3,1}(u) \land (u)$ is \SAT{} (and independently recover a 21-variable, 22-clause \UNSAT{} core, also \texttt{VeriPB~2.0}-verified).
+
+To prove \NP-hardness, reduce from \textsc{Monotone $3\text{-SAT-}(\le 5,1)$}~\cite{Darmann2021}. While any variable $v$ has $p > 3$ positive occurrences (clauses $C_1, \dots, C_p$) and at most one negative occurrence ($C_{\text{neg}}$):
+\begin{enumerate}
+  \item Introduce a fresh variable $v'$ and a disjoint copy of $G_{3,1}(u)$ forcing $u = \text{TRUE}$.
+  \item Keep $v$ in $C_{\text{neg}}, C_1, C_2$, replace $v$ by $v'$ in $C_3, \dots, C_p$, and add the single 3-clause $(v \lor \neg v' \lor \neg u)$.
+\end{enumerate}
+Because $G_{3,1}(u)$ forces $u = \text{TRUE}$, the bridge clause $(v \lor \neg v' \lor \neg u)$ is logically equivalent to $(v = \text{FALSE} \implies v' = \text{FALSE})$. Any model of the original formula extends by setting $v' = v$ and $u = \text{TRUE}$; conversely, any model of the reduced formula remains valid on the original formula upon setting $v$ to its assigned value (if $v=\text{FALSE}$, then $v'=\text{FALSE}$ so $C_3,\dots,C_p$ are already satisfied without $v$; if $v=\text{TRUE}$, replacing $v'$ by $v=\text{TRUE}$ only strengthens positive satisfaction). Occurrence counts satisfy $\text{pos}(v) = 2+1 = 3$, $\text{neg}(v) \le 1$, $\text{pos}(v') = p-2$, $\text{neg}(v') = 1$, and $\text{neg}(u) = 1$. Iterating terminates in linear time. The end-to-end reduction was verified with \texttt{VeriPB~2.0} on an \UNSAT{} source ($27$ vars, $53$ clauses $\to 651$ vars, $677$ clauses, $\max P = 3, \max N = 1$, \texttt{VeriPB~2.0 = True}).
+\end{proof}
+
+\begin{theorem}[Non-Monotone $4\text{-SAT-}(\le k,1)$]\label{thm:nm41}
+For Non-Monotone $4\text{-SAT-}(\le k,1)$:
+\begin{itemize}
+  \item If $k \le 3$, every instance is satisfiable (total variable degree $\le 4 = f(4)$~\cite{Hoory2005}).
+  \item If $k \ge 5$, the problem is \NP-complete.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Our $\MU(1)$ composer constructs an explicit 372-variable, 373-clause \UNSAT{} core in Non-Monotone $4\text{-SAT-}(\le 5,1)$ (\texttt{VeriPB~2.0 = True}) and a 93-variable, 93-clause Unit-Forcer $G_{4,1}(u)$ from state $(0,0,0,5)$ such that $G_{4,1}(u) \land (\neg u)$ is \UNSAT{} (\texttt{VeriPB~2.0 = True}) and $G_{4,1}(u) \land (u)$ is \SAT{}, with $\text{neg}(u) = 0$ inside $G_{4,1}(u)$. Given any instance $\Phi$ of \textsc{Monotone $3\text{-SAT-}(\le 5,1)$}~\cite{Darmann2021}, replace every 3-clause $C_i = (\ell_1 \lor \ell_2 \lor \ell_3)$ by the 4-clause $(\ell_1 \lor \ell_2 \lor \ell_3 \lor \neg u_i)$ together with a fresh disjoint copy of $G_{4,1}(u_i)$. Since every $u_i$ is forced \textsc{TRUE}, the resulting exact 4-CNF is equisatisfiable with $\Phi$ in linear time while preserving $\text{pos}(v) \le 5$ and $\text{neg}(v) \le 1$ for every variable.
+\end{proof}
+
+\begin{openproblem}\label{op:nm41}
+Does there exist an unsatisfiable formula in Non-Monotone $4\text{-SAT-}(\le 4,1)$ (total variable degree $\le 5$), or is every instance satisfiable? Our $\MU(1)$ dynamic program explored $3{,}020$ states for $(4,(4,1))$ without finding an \UNSAT{} derivation tree, isolating $k = 4$ as the sole unresolved integer of the $4\text{-SAT-}(\le k,1)$ dichotomy.
+\end{openproblem}
+
+\subsection{General Extension of Monotone $r\text{-SAT-}(\le k,1)$ to Clause Width $r \ge 2$}
+
+Let $k^*(r)$ denote the maximum integer $k$ such that every \textsc{Monotone $r\text{-SAT-}(\le k,1)$} formula is satisfiable ($k^*(2)=1$, $k^*(3)=4$~\cite{VanSantvliet2023}). We establish the first general double-sided bounds for $r \ge 4$:
+
+\begin{theorem}[General Bounds for Monotone $r\text{-SAT-}(\le k,1)$]\label{thm:monor}
+For every clause width $r \ge 2$:
+\begin{enumerate}
+  \item \emph{(Analytic Lower Bound).} Every \textup{\textsc{Monotone}} $r\text{-SAT-}(\le k,1)$ instance is satisfiable whenever
+  \begin{equation}\label{eq:celll}
+    k \le \left\lfloor \frac{(1 - r^{-r})(r - 1)^{r - 1} + 1}{r} \right\rfloor.
+  \end{equation}
+  In particular, $k^*(4) \ge 6$, $k^*(5) \ge 51$, $k^*(6) \ge 520$, and $k^*(7) \ge 6{,}665$.
+  \item \emph{(Machine-Certified $r=4$ Upper Bound).} There exists an explicit 388-variable, 1,665-clause \UNSAT{} formula in \textup{\textsc{Monotone}} $4\text{-SAT-}(\le 32,1)$ (\code{VeriPB~2.0 = True}). Moreover, lifting any Hoory--Szeider $(4,5)$-SAT \UNSAT{} formula via the symmetric $4 = 2 + 2$ block homomorphism yields the theoretical upper bound $k^*(4) \le 24$, whence $6 \le k^*(4) \le 24$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1).} After eliminating pure positive variables (setting them \textsc{TRUE}), the negative $r$-clauses partition the remaining variables into pairwise disjoint blocks $N_1 \sqcup \dots \sqcup N_m$ of size $|N_i| = r$. Any positive $r$-clause containing two variables from the same block $N_i$ is automatically satisfied by any assignment setting exactly one variable per block to \textsc{FALSE}; thus we may restrict attention to transversal $r$-edges $e \in E_+$ picking at most one vertex from each block, with maximum vertex degree $\le k$.
+
+Select one vertex uniformly at random in each block $N_i$ to set \textsc{FALSE} (probability $1/r$ each). Each bad event $B_e$ (all $r$ vertices of $e$ chosen \textsc{FALSE}) occurs with probability $p = r^{-r}$, and $B_e$ is mutually independent of all events $\{B_f\}$ whose edges $f$ are block-disjoint from $e$. Let $\Gamma(e)$ be the set of edges $f \neq e$ sharing at least one block with $e$, and let $\Gamma^+(e) = \Gamma(e) \cup \{e\}$. By the Cluster-Expansion Lov\'asz Local Lemma of Bissacot, Fern\'andez, Procacci, and Scoppola~\cite{Bissacot2011}, a satisfying transversal exists if there is $\mu > 0$ such that
+\[
+  \mu \ge p \sum_{I \in \mathcal{I}(\Gamma^+(e))} \mu^{|I|}
+\]
+for every $e \in E_+$, where $\mathcal{I}(\Gamma^+(e))$ denotes the family of independent sets in the dependency graph on $\Gamma^+(e)$ (sets of pairwise block-disjoint edges). Any $I \in \mathcal{I}(\Gamma^+(e))$ either equals $\{e\}$ (contributing $\mu$) or is a subset of $\Gamma(e)$ selecting at most one edge from each of the $r$ blocks touched by $e$. Since each block of $e$ contains at most $r k - 1$ edges other than $e$, we have
+\[
+  \sum_{I \in \mathcal{I}(\Gamma^+(e))} \mu^{|I|} \le \mu + \bigl(1 + (rk - 1)\mu\bigr)^r.
+\]
+Hence it suffices that $(r^r - 1)\mu \ge (1 + (rk - 1)\mu)^r$, or equivalently
+\[
+  \frac{\mu}{\bigl(1 + (rk - 1)\mu\bigr)^r} \ge \frac{1}{r^r - 1}.
+\]
+Maximizing the left-hand side at $\mu^* = \frac{1}{(r-1)(rk-1)}$ yields $\frac{(r-1)^{r-1}}{r^r (rk-1)} \ge \frac{1}{r^r - 1}$, which rearranges directly to $rk - 1 \le (1 - r^{-r})(r - 1)^{r - 1}$, proving~\eqref{eq:celll}.
+
+\emph{Part (2).} Let $\Psi$ be any \UNSAT{} exact $4$-CNF in which every literal occurs at most $p_{\max}$ times. Replace each Boolean variable $v$ of $\Psi$ by a disjoint negative 4-block $B_v = L_v \cup R_v$ with $|L_v| = |R_v| = 2$ (identifying $v = \text{FALSE}$ with selecting a vertex in $L_v$ and $v = \text{TRUE}$ with selecting a vertex in $R_v$). Expand each 4-clause $(\ell_1 \lor \ell_2 \lor \ell_3 \lor \ell_4)$ of $\Psi$ into the $2^4 = 16$ positive 4-clauses forbidding all quadruples from the four falsifying halves. The resulting Monotone 4-CNF is equisatisfiable with $\Psi$, has $\text{neg}(x) = 1$ for every variable $x$, and gives every vertex positive degree at most $2^3 \cdot p_{\max} = 8 p_{\max}$. Applying this homomorphism to our explicit $\MU(1)$-constructed, \texttt{VeriPB~2.0}-certified 97-variable, 98-clause \UNSAT{} $4\text{-SAT-}(\le 4,2)$ formula ($p_{\max}=4$) yields the explicit 388-variable, 1,665-clause \UNSAT{} \textsc{Monotone $4\text{-SAT-}(\le 32,1)$} formula (\texttt{VeriPB~2.0 = True}); applying it to Hoory and Szeider's~\cite{Hoory2005} \UNSAT{} $(4,5)$-SAT formula ($p_{\max} = 3$) gives $k^*(4) \le 24$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of Monotone vs.\ Non-Monotone $r\text{-SAT-}(\le k,1)$ complexity thresholds.}
+\label{tab:dichotomy}
+\smallskip
+\begin{tabular}{@{}llll@{}}
+\toprule
+Width $r$ & Class & Always \SAT & \NP-Complete / \UNSAT{} Certified \\
+\midrule
+$r = 2$ & Monotone / Non-Monotone & $k \le 1$ & $k \ge 2$ \\
+$r = 3$ & Monotone~\cite{Darmann2021,VanSantvliet2023} & $k \le 4$ & $k \ge 5$ \\
+$r = 3$ & \textbf{Non-Monotone (Thm.~\ref{thm:nm31})} & $k \le 2$ & \textbf{$k \ge 3$ (VeriPB~2.0 certified)} \\
+$r = 4$ & \textbf{Non-Monotone (Thm.~\ref{thm:nm41})} & $k \le 3$ & \textbf{$k \ge 5$ (VeriPB~2.0; $k=4$ open)} \\
+$r = 4$ & \textbf{Monotone (Thm.~\ref{thm:monor})} & \textbf{$k \le 6$} & \textbf{$k \ge 32$ (VeriPB~2.0; cor.\ $k \ge 24$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Doubly-Certified Nonlinear Quadratic Ramsey Thresholds}
+
+Inspired by the Boolean Pythagorean Triples theorem~\cite{Heule2016} ($x^2 + y^2 = z^2 \implies N^* = 7825$) and recent SAT-assisted Rado number computations~\cite{Chang2022}, we investigate exact 2-color thresholds $N^*$ for higher-dimensional, weighted, and mixed linear-quadratic Diophantine equations over $\{1, \dots, N\}$. For a given equation $\mathcal{E}$, we encode the existence of a 2-coloring $\chi : \{1, \dots, N\} \to \{\text{Red}, \text{Blue}\}$ avoiding monochromatic solutions into CNF (fixing $\chi(1) = \text{Blue}$ without loss of generality by global $\mathbb{Z}_2$ color-flip symmetry). Every threshold $N^*$ in Theorem~\ref{thm:ramsey} is \emph{doubly certified} by {\small\code{discoveries/certify\_quadratic\_ramsey.py}}:
+\begin{enumerate}
+  \item \textbf{Lower Bound ($N^* - 1$):} An explicit 2-coloring of $\{1, \dots, N^*-1\}$ is extracted from {\small\code{nexovium\_sat\_fv.exe}} and independently checked in Python to confirm zero monochromatic solutions.
+  \item \textbf{Upper Bound ($N^*$):} At $N^*$, the solver {\small\code{nexovium\_sat\_fv.exe}} emits an explicit RUP refutation, independently verified by our standalone C99 checker {\small\code{bin/fast\_rup\_checker.exe}}, with all 29 \code{.cnf} and \code{.rup} certificates archived under {\small\code{discoveries/proofs/}}.
+\end{enumerate}
+
+\begin{theorem}[Certified Quadratic Ramsey Thresholds]\label{thm:ramsey}
+Every 2-color threshold $N^*$ listed in Tables~\ref{tab:quad} and~\ref{tab:schursq} is exact: $\{1, \dots, N^*-1\}$ admits a valid monochromatic-free 2-coloring, whereas every 2-coloring of $\{1, \dots, N^*\}$ contains a monochromatic solution satisfying the stated distinctness constraints.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact 2-color thresholds for higher-dimensional and weighted quadratic equations. Entries \#1 ($N^*=105$) and \#3 ($N^*=37$) match OEIS \texttt{A250026} ($a(3)=105$, $a(4)=37$) and serve as independent anchors; Entries \#2 and \#4--\#9 did not appear in 2026 literature or OEIS searches.}
+\label{tab:quad}
+\smallskip
+\begin{tabular}{@{}rllrrr@{}}
+\toprule
+\# & Quadratic Equation & Distinctness & $N^*$ & Tuples & RUP Proof \\
+\midrule
+1 & $x^2 + y^2 + z^2 = w^2$ & Non-distinct (anchor) & 105 & 639 & 1.6 KB \\
+2 & $x^2 + y^2 + z^2 = w^2$ & Strict ($x<y<z<w$) & \textbf{163} & 1,357 & 126.2 KB \\
+3 & $x_1^2 + x_2^2 + x_3^2 + x_4^2 = w^2$ & Non-distinct (anchor) & 37 & 404 & 0.1 KB \\
+4 & $x_1^2 + x_2^2 + x_3^2 + x_4^2 = w^2$ & Strict ($x_1<\dots<w$) & \textbf{75} & 2,276 & 44.9 KB \\
+5 & $x^2 + y^2 = z^2 + w^2$ & Distinct pairs & \textbf{42} & 194 & 7.5 KB \\
+6 & $x^2 + y^2 + 2z^2 = w^2$ & Strict distinct & \textbf{50} & 290 & 2.8 KB \\
+7 & $x^2 + y^2 + 3z^2 = w^2$ & Strict distinct & \textbf{53} & 323 & 2.2 KB \\
+8 & $x^2 + 2y^2 + 2z^2 = w^2$ & Strict distinct & \textbf{65} & 287 & 6.0 KB \\
+9 & $x^2 + y^2 + z^2 = 2w^2$ & Strict distinct & \textbf{79} & 352 & 56.8 KB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Uncatalogued 20-Term Schur-Square Ramsey Sequence}
+For each integer $a \ge 1$, define $R^*_2(a x + y^2 = z^2)$ to be the smallest $N$ such that every 2-coloring of $\{1, \dots, N\}$ contains a monochromatic triple of distinct positive integers $(x, y, z)$ satisfying $a x + y^2 = z^2$. Table~\ref{tab:schursq} reports the first 20 doubly-certified terms, which did not appear in OEIS searches as of December 2026 (ready-to-submit OEIS draft archived in \code{discoveries/\allowbreak oeis\_schur\_square\_submission.txt}).
+
+\begin{table}[htbp]
+\centering
+\caption{Doubly-certified Schur-Square 2-color Ramsey sequence $R^*_2(a x + y^2 = z^2)$ for $a = 1, \dots, 20$.}
+\label{tab:schursq}
+\smallskip
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$a$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+$R^*_2(a x + y^2 = z^2)$ & \textbf{135} & \textbf{160} & \textbf{41} & \textbf{96} & \textbf{72} & \textbf{40} & \textbf{108} & \textbf{45} & \textbf{75} & \textbf{96} \\
+\midrule
+$a$ & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+$R^*_2(a x + y^2 = z^2)$ & \textbf{128} & \textbf{25} & \textbf{187} & \textbf{150} & \textbf{32} & \textbf{42} & \textbf{207} & \textbf{80} & \textbf{213} & \textbf{54} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Number-Theoretic Structure.}
+The sharp drops at composite multiples of $3$, $4$, and $5$---most dramatically $a = 12 \implies N^* = 25$ and $a = 15 \implies N^* = 32$---reflect the factorization $z^2 - y^2 = (z-y)(z+y)$: whenever $\gcd(y,6)=\gcd(z,6)=1$, we have $z^2 - y^2 \equiv 1 - 1 \equiv 0 \pmod{24}$, flooding the small-integer interval with dense triples $x = (z^2 - y^2)/a$. Conversely, prime coefficients $a \in \{13, 17, 19\}$ restrict solutions to $z \equiv \pm y \pmod{a}$, pushing thresholds up to $187, 207, 213$. Remarkably, the complete RUP proofs at $a=1$ ($N^*=135$) and $a=3$ ($N^*=41$) require only \textbf{14 lines} and \textbf{10 lines} respectively, permitting direct pencil-and-paper verification.
+
+\section{Reproducibility and Transparent Attribution}\label{sec:attribution}
+
+Every theorem and certified number in this paper reproduces in under 90 seconds on an Intel Core i3-6100U (3.7~GB RAM) using the standalone \texttt{Nexovium-SAT FV} repository:
+{\small
+\begin{verbatim}
+python discoveries/binary_22_subset_sum_proof.py  # Theorem 1 (6/6 passed)
+python discoveries/exact_dichotomy_verifier.py    # Theorems 2-4 (VeriPB 2.0)
+python discoveries/certify_quadratic_ramsey.py    # Theorem 5 (29/29 RUP)
+\end{verbatim}
+}
+
+\paragraph{Scientific Honesty and AI Contribution Statement.}
+In keeping with strict academic transparency:
+\begin{itemize}
+  \item \textbf{Conceptual Lead and Author --- Abdessamad Silmi (Student at \'Ecole Normale Sup\'erieure de Kouba, ENSK; ORCID: \texttt{0009-0006-1208-9809}):} Originated the binary carry-loop viewpoint on Subset Sum leading to Theorem~\ref{thm:subsetsum}, conceived the bounded-occurrence SAT investigation behind Theorems~\ref{thm:nm31}--\ref{thm:monor}, and directed the automated quadratic Ramsey discovery campaign (Theorem~\ref{thm:ramsey}).
+  \item \textbf{AI Research and Engineering Co-Development --- Gemini (AI assistant):} Co-derived the 3-bit Binary-$(2,2)$ gadgets, the Cluster-Expansion LLL derivation, the Hoory--Szeider $\MU(1)$ DP composer, the ISO~C99 solver and independent RUP checker implementations, the Python verification scripts, the 2026 literature novelty checks, and the English LaTeX manuscript under the author's direction. Known literature anchors (specifically OEIS \texttt{A250026} values $N^*=105$ and $N^*=37$ for non-distinct Pythagorean quadruples and quintuples, and the prior existence of a 22-clause $(3,3,1)$-SAT \UNSAT{} core) are explicitly credited so no prior work or AI contribution is misattributed.
+\end{itemize}
+
+\begin{thebibliography}{12}
+\bibitem{Berman2003} P.~Berman, M.~Karpinski, and A.~D.~Scott, \emph{Approximation hardness of short symmetric instances of MAX-3SAT}, ECCC TR03-049, 2003.
+\bibitem{Bissacot2011} R.~Bissacot, R.~Fern\'andez, A.~Procacci, and B.~Scoppola, \emph{An improvement of the Lov\'asz Local Lemma via cluster expansion}, Combinatorics, Probability and Computing \textbf{20}(5), 709--719, 2011.
+\bibitem{Bogaerts2023} B.~Bogaerts, S.~Gocht, C.~McCreesh, and J.~Nordstr\"om, \emph{Certified dominance and symmetry breaking for combinatorial optimisation}, Journal of Artificial Intelligence Research \textbf{77}, 1539--1589, 2023.
+\bibitem{Chang2022} Y.~Chang, J.~A.~De~Loera, and W.~J.~Wesley, \emph{Rado numbers and SAT computations}, Proc.\ ISSAC~2022 (arXiv:2210.03262), 2022.
+\bibitem{Cormen2009} T.~H.~Cormen, C.~E.~Leiserson, R.~L.~Rivest, and C.~Stein, \emph{Introduction to Algorithms}, 3rd ed., MIT Press, 2009.
+\bibitem{Darmann2021} A.~Darmann and J.~D\"ocker, \emph{On simplified NP-complete variants of Monotone 3-Sat}, Discrete Applied Mathematics \textbf{292}, 45--58, 2021.
+\bibitem{Heule2016} M.~J.~H.~Heule, O.~Kullmann, and V.~W.~Marek, \emph{Solving and verifying the Boolean Pythagorean Triples problem via cube-and-conquer}, Proc.\ SAT~2016, LNCS~9710, 228--245, 2016.
+\bibitem{Heule2018} M.~J.~H.~Heule, \emph{Schur Number Five}, Proc.\ AAAI~2018, 6598--6606, 2018.
+\bibitem{Hoory2005} S.~Hoory and S.~Szeider, \emph{Computing unsatisfiable $k$-SAT instances with few occurrences per variable}, Theoretical Computer Science \textbf{337}(1--3), 347--359, 2005.
+\bibitem{Kirchweger2023} M.~Kirchweger and S.~Szeider, \emph{SAT modulo symmetries for graph generation and minimal unsatisfiable formulas}, Proc.\ SAT / CP, 2023--2024.
+\bibitem{Schaefer1978} T.~J.~Schaefer, \emph{The complexity of satisfiability problems}, Proc.\ 10th ACM STOC, 216--226, 1978.
+\bibitem{Tovey1984} C.~A.~Tovey, \emph{A simplified NP-complete satisfiability problem}, Discrete Applied Mathematics \textbf{8}(1), 85--89, 1984.
+\bibitem{VanSantvliet2023} H.~Van~Santvliet and R.~de~Haan, \emph{Color structures and the monotone satisfiability problem with bounded variable occurrence}, arXiv:2311.06563, 2023--2026.
+\end{thebibliography}
+
+\end{document}

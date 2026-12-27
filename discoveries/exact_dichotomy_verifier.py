@@ -5,7 +5,7 @@ exact_dichotomy_verifier.py — Complete Constructive Proof & VeriPB 2.0 Verific
   2. Non-Monotone 4-SAT-(<=5, 1): 372-var UNSAT core + 93-var Unit-Forcer (isolating k = 4 as sole open integer).
   3. Monotone 4-SAT-(<=32, 1): Explicit 388-var, 1,665-clause VeriPB 2.0 UNSAT witness + Cluster-Expansion LLL lower bound.
 
-Conceptual Lead & Author : Abdessamad S. (Student at ENSK)
+Conceptual Lead & Author : Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
 AI Co-Development        : Gemini (AI assistant)
 Part of Nexovium-SAT FV  | License: MIT
 """

@@ -3,7 +3,7 @@
 binary_22_subset_sum_proof.py — Constructive Machine Verification of the Exact
 Binary (r, c)-Matrix Dichotomy Theorem for Subset Sum.
 
-Conceptual Lead & Author : Abdessamad S. (Student at ENSK)
+Conceptual Lead & Author : Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
 AI Co-Development        : Gemini (AI assistant)
 Part of Nexovium-SAT FV  | License: MIT
 

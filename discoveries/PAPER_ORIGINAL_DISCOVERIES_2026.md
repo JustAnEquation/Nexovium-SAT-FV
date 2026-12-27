@@ -1,6 +1,6 @@
 # Original Mathematical & Machine-Certified Discoveries in Bounded-Occurrence SAT, Binary Carry-Bounded Subset Sum, and Nonlinear Quadratic Ramsey Theory
 
-**Conceptual Lead & Author:** Abdessamad S. (*Student at ENSK*)  
+**Conceptual Lead & Author:** Abdessamad Silmi (*Student at École Normale Supérieure de Kouba — ENSK*) | **ORCID:** [0009-0006-1208-9809](https://orcid.org/0009-0006-1208-9809)  
 **AI Research & Engineering Co-Development:** Gemini (*AI assistant*)  
 **Software & Proof Suite:** `Nexovium-SAT FV` (Zero-Dependency ISO C99 Certifying SAT Solver + Independent C99 RUP & VeriPB 2.0 Verifiers)  
 **Date:** December 2026
@@ -16,7 +16,7 @@
 
 ## 1. Exact Binary $(r, c)$-Matrix Dichotomy for Subset Sum
 
-Motivated by Abdessamad S.'s binary carry-loop ("bits and carry cycles") perspective on Subset Sum, represent $\{a_1, \dots, a_n\} \subset \mathbb{Z}_{>0}$ by its binary incidence matrix $M \in \{0, 1\}^{n \times B}$, where $M_{i,j} = 1$ iff bit $2^j$ is set in $a_i$. Let $r = \max_i \sum_j M_{i,j}$ (maximum **row Hamming weight**) and $c = \max_j \sum_i M_{i,j}$ (maximum **bit-column degree**, bounding binary carry width).
+Motivated by Abdessamad Silmi's binary carry-loop ("bits and carry cycles") perspective on Subset Sum, represent $\{a_1, \dots, a_n\} \subset \mathbb{Z}_{>0}$ by its binary incidence matrix $M \in \{0, 1\}^{n \times B}$, where $M_{i,j} = 1$ iff bit $2^j$ is set in $a_i$. Let $r = \max_i \sum_j M_{i,j}$ (maximum **row Hamming weight**) and $c = \max_j \sum_i M_{i,j}$ (maximum **bit-column degree**, bounding binary carry width).
 
 ### Theorem 1 (Binary $(r, c)$-Matrix Subset Sum Dichotomy)
 1. **If $r \le 1$ (any $c$):** Solvable in linear time $O(n + B)$ via top-down greedy power-of-2 matching.
@@ -72,9 +72,9 @@ Every threshold $N^*$ below is **doubly certified** by [`certify_quadratic_ramse
 
 | # | Diophantine Equation | Constraint | Exact $N^*$ | Max Valid | Tuples at $N^*$ | Proof Size & Check | Literature Status (2026) |
 | ---: | :--- | :--- | ---: | ---: | ---: | :--- | :--- |
-| 1 | $x^2 + y^2 + z^2 = w^2$ | Non-distinct (anchor) | **105** | 104 | 639 | `1.6 KB` **RUP_OK** | Matches known literature (`105`) |
+| 1 | $x^2 + y^2 + z^2 = w^2$ | Non-distinct (anchor) | **105** | 104 | 639 | `1.6 KB` **RUP_OK** | Matches OEIS `A250026(3) = 105` |
 | 2 | **$x^2 + y^2 + z^2 = w^2$** | **Strict distinct** ($x<y<z<w$) | **163** | **162** | 1,357 | `126.2 KB` **RUP_OK** | **Uncatalogued** |
-| 3 | **$x_1^2 + x_2^2 + x_3^2 + x_4^2 = w^2$** | Non-distinct | **37** | **36** | 404 | `0.1 KB` **RUP_OK** | **Uncatalogued** |
+| 3 | $x_1^2 + x_2^2 + x_3^2 + x_4^2 = w^2$ | Non-distinct (anchor) | **37** | 36 | 404 | `0.1 KB` **RUP_OK** | Matches OEIS `A250026(4) = 37` |
 | 4 | **$x_1^2 + x_2^2 + x_3^2 + x_4^2 = w^2$** | **Strict distinct** | **75** | **74** | 2,276 | `44.9 KB` **RUP_OK** | **Uncatalogued** |
 | 5 | **$x^2 + y^2 = z^2 + w^2$** | **Distinct pairs** | **42** | **41** | 194 | `7.5 KB` **RUP_OK** | **Uncatalogued** |
 | 6 | **$x^2 + y^2 + 2 z^2 = w^2$** | **Strict distinct** | **50** | **49** | 290 | `2.8 KB` **RUP_OK** | **Uncatalogued** |
@@ -94,5 +94,5 @@ See [`oeis_schur_square_submission.txt`](oeis_schur_square_submission.txt) for t
 ---
 
 ## 4. Transparent Scientific Honesty & Attribution Statement
-- **Conceptual Lead & Author — Abdessamad S. (*Student at ENSK*):** Originated the binary carry-loop viewpoint leading to Theorem 1, formulated the bounded-occurrence SAT investigation behind Theorems 2–4, and directed the nonlinear quadratic Ramsey discovery campaign (Theorem 5).
-- **AI Research & Engineering Co-Development — Gemini (*AI assistant*):** Co-derived the 3-bit Binary-$(2,2)$ gadgets, the Cluster-Expansion LLL proof, the Hoory–Szeider $\mathrm{MU}(1)$ DP composer, the independent C99 RUP verifier, all Python verification scripts, literature novelty checks, and the English manuscript under Abdessamad S.'s direction. Prior known anchors (`105` for non-distinct Pythagorean quadruples and the 22-clause $(3,3,1)$-SAT UNSAT core) are explicitly credited above.
+- **Conceptual Lead & Author — Abdessamad Silmi (*Student at École Normale Supérieure de Kouba — ENSK*, ORCID: 0009-0006-1208-9809):** Originated the binary carry-loop viewpoint leading to Theorem 1, formulated the bounded-occurrence SAT investigation behind Theorems 2–4, and directed the nonlinear quadratic Ramsey discovery campaign (Theorem 5).
+- **AI Research & Engineering Co-Development — Gemini (*AI assistant*):** Co-derived the 3-bit Binary-$(2,2)$ gadgets, the Cluster-Expansion LLL proof, the Hoory–Szeider $\mathrm{MU}(1)$ DP composer, the independent C99 RUP verifier, all Python verification scripts, literature novelty checks, and the English manuscript under Abdessamad Silmi's direction. Prior known anchors (`A250026(3) = 105` and `A250026(4) = 37` for non-distinct Pythagorean quadruples/quintuples, and the 22-clause $(3,3,1)$-SAT UNSAT core) are explicitly credited above.

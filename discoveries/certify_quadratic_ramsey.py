@@ -3,7 +3,7 @@
 certify_quadratic_ramsey.py — Machine-Certified Exact 2-Color Ramsey Thresholds for
 Nonlinear Quadratic Diophantine Equations (Independent C99 RUP + VeriPB 2.0 Proofs + Verified SAT Witnesses).
 
-Conceptual Lead & Author : Abdessamad S. (Student at ENSK)
+Conceptual Lead & Author : Abdessamad Silmi (Student at École Normale Supérieure de Kouba - ENSK, ORCID: 0009-0006-1208-9809)
 AI Co-Development        : Gemini (AI assistant)
 Part of Nexovium-SAT FV  | License: MIT
 """
